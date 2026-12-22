@@ -109,3 +109,69 @@ func intermediateI1() {
 	fmt.Println("Number of titles:", len(sh.titles))
 	fmt.Println("Titles:", sh.titles)
 }
+
+// I2: Group books by author
+
+func byAuthor(books []catalog.Book) map[string][]catalog.Book {
+	result := make(map[string][]catalog.Book)
+
+	for _, book := range books {
+		result[book.Author] = append(result[book.Author], book)
+	}
+
+	return result
+}
+
+func intermediateI2() {
+	books := []catalog.Book{
+		{ID: 1, Title: "Go Basics", Author: "Alex", Year: 2024},
+		{ID: 2, Title: "Java Guide", Author: "John", Year: 2023},
+		{ID: 3, Title: "Advanced Go", Author: "Alex", Year: 2025},
+	}
+
+	grouped := byAuthor(books)
+
+	fmt.Println("\nI2: Group by author")
+
+	for author, books := range grouped {
+		fmt.Println(author)
+
+		for _, book := range books {
+			fmt.Println("-", book.Title)
+		}
+	}
+}
+
+// I3: Slice sharing
+
+func intermediateI3() {
+	nums := []int{1, 2, 3, 4}
+
+	a := nums[:2]
+	a = append(a, 99)
+
+	fmt.Println("\nI3: Slice sharing")
+	fmt.Println("nums:", nums)
+	fmt.Println("a:", a)
+}
+
+// I4: Own Finder
+
+type emptyFinder struct{}
+
+func (e emptyFinder) FindByID(id int) (catalog.Book, error) {
+	return catalog.Book{}, catalog.ErrNotFound
+}
+
+func intermediateI4() {
+	fmt.Println("\nI4: Own Finder")
+
+	f := emptyFinder{}
+	book, err := f.FindByID(10)
+
+	if err != nil {
+		fmt.Println("Book not found")
+	} else {
+		fmt.Println(book)
+	}
+}

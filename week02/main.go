@@ -71,4 +71,9 @@ func main() {
 	basicB2()
 	basicB3()
 	basicB4()
+	fmt.Println("\n===== INTERMEDIATE =====")
+	intermediateI1()
+	intermediateI2()
+	intermediateI3()
+	intermediateI4()
 }
